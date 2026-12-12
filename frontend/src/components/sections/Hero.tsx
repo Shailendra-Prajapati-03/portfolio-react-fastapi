@@ -4,6 +4,8 @@ import { profile } from "../../data/content";
 import { staggerContainer, fadeUp } from "../../lib/motion";
 import Typewriter from "../ui/Typewriter";
 import SocialIcons from "../ui/SocialIcons";
+import Tilt3D from "../ui/Tilt3D";
+import Hero3DScene from "../ui/Hero3DScene";
 
 export default function Hero() {
   return (
@@ -14,6 +16,7 @@ export default function Hero() {
       {/* Background layers */}
       <div className="pointer-events-none absolute inset-0 bg-hero-glow" />
       <div className="pointer-events-none absolute inset-0 bg-grid-light bg-[size:48px_48px] opacity-60 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
+      <Hero3DScene />
       <motion.div
         aria-hidden
         className="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-brand-500/20 blur-3xl"
@@ -111,39 +114,46 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
           className="relative order-first mx-auto w-full max-w-[17rem] sm:max-w-xs lg:order-none lg:max-w-sm"
         >
-          <div className="relative aspect-square animate-float">
-            <div className="absolute inset-0 rounded-[2rem] bg-gradient-to-tr from-brand-500 to-accent opacity-20 blur-2xl" />
-            <div className="glass relative h-full w-full overflow-hidden rounded-[2rem] bg-gradient-to-b from-brand-500/10 via-transparent to-accent/15 shadow-card ring-1 ring-white/40">
-              {/* Soft studio spotlight behind the portrait so it pops */}
-              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_70%_at_50%_18%,rgba(99,102,241,0.30),transparent_65%)]" />
-              {/* Monogram backdrop — sits behind the cut-out portrait and also
-                  acts as the fallback if the image fails to load. */}
-              <div className="absolute inset-0 grid place-items-center">
-                <span className="font-display text-8xl font-extrabold text-gradient opacity-25">
-                  SP
-                </span>
+          <Tilt3D
+            maxTilt={12}
+            scale={1.03}
+            className="relative aspect-square animate-float rounded-[2rem]"
+          >
+            <div className="relative h-full w-full" style={{ transformStyle: "preserve-3d" }}>
+              <div className="absolute inset-0 rounded-[2rem] bg-gradient-to-tr from-brand-500 to-accent opacity-20 blur-2xl" />
+              <div className="glass relative h-full w-full overflow-hidden rounded-[2rem] bg-gradient-to-b from-brand-500/10 via-transparent to-accent/15 shadow-card ring-1 ring-white/40">
+                {/* Soft studio spotlight behind the portrait so it pops */}
+                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_70%_at_50%_18%,rgba(99,102,241,0.30),transparent_65%)]" />
+                {/* Monogram backdrop — sits behind the cut-out portrait and also
+                    acts as the fallback if the image fails to load. */}
+                <div className="absolute inset-0 grid place-items-center">
+                  <span className="font-display text-8xl font-extrabold text-gradient opacity-25">
+                    SP
+                  </span>
+                </div>
+                <img
+                  src={profile.avatar}
+                  alt={profile.name}
+                  className="absolute inset-0 h-full w-full object-cover object-top drop-shadow-[0_10px_30px_rgba(2,6,23,0.25)]"
+                  onError={(e) => {
+                    // graceful fallback to the gradient monogram behind it
+                    (e.currentTarget as HTMLImageElement).style.display = "none";
+                  }}
+                />
               </div>
-              <img
-                src={profile.avatar}
-                alt={profile.name}
-                className="absolute inset-0 h-full w-full object-cover object-top drop-shadow-[0_10px_30px_rgba(2,6,23,0.25)]"
-                onError={(e) => {
-                  // graceful fallback to the gradient monogram behind it
-                  (e.currentTarget as HTMLImageElement).style.display = "none";
-                }}
-              />
-            </div>
 
-            {/* Floating badge */}
-            <motion.div
-              className="glass absolute -bottom-5 -left-5 rounded-2xl px-4 py-3 shadow-card"
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            >
-              <p className="text-xs text-muted">Currently</p>
-              <p className="whitespace-nowrap text-sm font-semibold">Full-Stack Dev / AI Automation</p>
-            </motion.div>
-          </div>
+              {/* Floating badge — elevated in 3D space */}
+              <motion.div
+                className="glass absolute -bottom-5 -left-5 rounded-2xl px-4 py-3 shadow-card"
+                style={{ transform: "translateZ(40px)" }}
+                animate={{ y: [0, -8, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <p className="text-xs text-muted">Currently</p>
+                <p className="whitespace-nowrap text-sm font-semibold">Full-Stack Dev / AI Automation</p>
+              </motion.div>
+            </div>
+          </Tilt3D>
         </motion.div>
       </div>
 

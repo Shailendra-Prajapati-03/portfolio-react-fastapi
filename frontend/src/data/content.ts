@@ -38,16 +38,16 @@ export const profile = {
   tagline:
     "I build automation workflows, data dashboards, and full-stack web apps — turning complex, manual processes into clean, efficient, data-driven solutions.",
   bio: "I'm a Python Developer specializing in automation and data analysis. I build n8n workflow automations, Apify data-scraping pipelines, and AI-assisted dashboards, alongside scalable full-stack apps with Django and React — always focused on improving operational efficiency.",
-  location: "Ghatkopar, Mumbai, Maharashtra 400084, India",
+  location: "Mumbai, Maharashtra, India",
   age: 23,
   email: "shailendraprajapati640@gmail.com",
   // TODO: replace with your real number — placeholder keeps the tel: link inert.
   phone: "+91 7039582098",
   resumeUrl: "/resume.pdf",
-  avatar: "/avatar.webp",
+  avatar: "/avatar.jpg",
   stats: [
-    { label: "Years Experience", value: "1+" },
-    { label: "Projects Built", value: "3" },
+    { label: "Years Experience", value: "1.5+" },
+    { label: "Projects Built", value: "4+" },
     { label: "Technologies", value: "15" },
   ],
 };
@@ -61,9 +61,9 @@ export const socials: SocialLink[] = [
   { label: "GitHub", href: "https://github.com/shailendra-prajapati-03" },
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/shailendra-prajapati",
+    href: "https://www.linkedin.com/in/shailendraprajapati03",
   },
-  { label: "Instagram", href: "https://www.instagram.com/" },
+  { label: "Instagram", href: "https://www.instagram.com/_shailendraprajapati__/" },
 ];
 
 export const navLinks = [
@@ -132,15 +132,23 @@ export interface TimelineItem {
 export const timeline: TimelineItem[] = [
   {
     type: "experience",
-    title: "Python Developer (Automation)",
+    title: "Data Analyst & AI Automation Developer",
+    subtitle: "Inhyma Solutions LLP",
+    period: "July 2026 — Present",
+    detail:
+      "Clean, validate, and verify incoming datasets to extract accurate contact numbers. Scrape and validate missing lead data, maintain clean validated databases, and run targeted WhatsApp marketing campaigns via automation platforms.",
+  },
+  {
+    type: "experience",
+    title: "Python & AI Automation Developer",
     subtitle: "My Country Mobile · MCM BPO Pvt Ltd.",
-    period: "May 2025 — Present",
+    period: "May 2025 — July 2026",
     detail:
       "Design and maintain n8n workflow automations, Apify-based web-scraping and data pipelines, and AI-assisted Django dashboards. Also perform manual and browser-automation testing across live production platforms to ensure reliability.",
   },
   {
     type: "education",
-    title: "Full Stack Developer",
+    title: "Full Stack Developer (Course)",
     subtitle: "Aptech Academy",
     period: "2025",
     detail: "Intensive full-stack development program covering modern web engineering.",

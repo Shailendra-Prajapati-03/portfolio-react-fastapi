@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet-async";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import ScrollProgress from "./components/layout/ScrollProgress";
+import CursorGlow from "./components/ui/CursorGlow";
 import Hero from "./components/sections/Hero";
 import About from "./components/sections/About";
 import Skills from "./components/sections/Skills";
@@ -30,6 +31,7 @@ export default function App() {
       </a>
 
       <ScrollProgress />
+      <CursorGlow />
       <Navbar />
 
       <main>
